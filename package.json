@@ -1,6 +1,6 @@
 {
-  "name":"xytlxclipnest",
-  "version":"0.1.1",
+  "name":"lxclipnest",
+  "version":"0.1.2",
   "description":"A portable offline library for sharing code snippets via versioned JSON files",
   "private":true,
   "license":"MIT",

@@ -7,7 +7,7 @@ const text = (s,n) => typeof s === 'string' && s.length <= n && !!s.trim()
 const simple = (s,n) => text(s,n) && !/[\r\n]/.test(s)
 const fields = x => ({title:x.title,language:x.language,author:x.author,tags:x.tags,note:x.note,code:x.code})
 
-function requireValid(ok,msg='片段数据不完整或格式不符。请使用 XytlxClipNest 导出的原始文件。'){
+function requireValid(ok,msg='片段数据不完整或格式不符。请使用 LXClipNest 导出的原始文件。'){
   if(!ok) throw new Error(msg)
 }
 
@@ -37,7 +37,7 @@ function documentV1(entries){
   requireValid(entries.length<=1000,'每个库最多 1000 条记录（含删除标记）。请将新内容分库存放。')
   const list=entries.map(clean)
   requireValid(new Set(list.map(x=>x.id)).size===list.length,'文件中有重复的片段编号。请重新导出。')
-  return {format:'XytlxClipNest',version:1,entries:list}
+  return {format:'LXClipNest',version:1,entries:list}
 }
 function checkSize(s){
   requireValid(new TextEncoder().encode(s).length<=MAX_BYTES,'文件超过 4 MiB，无法处理。请缩小片段或分库。')
@@ -51,8 +51,8 @@ export function parse(s){
   checkSize(s)
   let doc
   try { doc=JSON.parse(s) } catch { throw new Error('无法读取 JSON。请检查文件是否完整，并选择导出的 .snippets.json 文件。') }
-  requireValid(object(doc) && ['SnippetShelf','XytlxClipNest'].includes(doc.format),'这不是 XytlxClipNest 片段库。请选择导出的 .snippets.json 文件。')
-  requireValid(doc.version===1,'不支持此文件版本。请使用支持该版本的 XytlxClipNest。')
+  requireValid(object(doc) && ['SnippetShelf','XytlxClipNest','LXClipNest'].includes(doc.format),'这不是 LXClipNest 片段库。请选择导出的 .snippets.json 文件。')
+  requireValid(doc.version===1,'不支持此文件版本。请使用支持该版本的 LXClipNest。')
   requireValid(Object.keys(doc).length===3)
   const {entries}=documentV1(doc.entries)
   serialize(entries) // A compact input must also fit after canonical export.
