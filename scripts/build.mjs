@@ -11,7 +11,7 @@ const html=read('src/index.html')
   .replace('@@LICENSE@@',()=>read('LICENSE'))
   .replace('@@CSS@@',()=>read('src/style.css'))
   .replace('@@SCRIPT@@',()=>script)
-const out='SnippetShelf.html'
+const out='XytlxClipNest.html'
 if(process.argv.includes('--check')){
   if(read(out)!==html) throw Error('Stale HTML. Run node scripts/build.mjs')
 }else writeFileSync(out,html)

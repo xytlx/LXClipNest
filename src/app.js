@@ -378,7 +378,7 @@ $('export').onclick=()=>{
     '<p>请另存新文件，保留旧版备份。把文件放入团队仓库或共享文件夹后，同事即可用「导入合并」读取。</p>',controls('下载 JSON 文件'))
   $('ok').onclick=()=>{
     const link=document.createElement('a')
-    const filename='SnippetShelf-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'-'+uuid().slice(0,6)+'.snippets.json'
+    const filename='XytlxClipNest-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'-'+uuid().slice(0,6)+'.snippets.json'
     link.href=URL.createObjectURL(new Blob([s],{type:'application/json'}))
     link.download=filename
     document.body.append(link)

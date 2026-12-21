@@ -1,14 +1,17 @@
-# SnippetShelf · 团队代码片段库
+# XytlxClipNest · 团队代码片段库
 
-单个离线网页，用来查找、整理、复制常用代码、配置和命令。通过带修订记录的 JSON 文件与同事交换更新。版本 0.1.0，MIT 许可。
+> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/XytlxClipNest/releases/latest)　原项目名为 SnippetShelf，0.1.1 起改用 XytlxClipNest。保留原有版权署名和历史版本以便追溯。更新前请先在旧版导出片段库，再用新版导入。
+
+
+单个离线网页，用来查找、整理、复制常用代码、配置和命令。通过带修订记录的 JSON 文件与同事交换更新。版本 0.1.1，MIT 许可。
 
 ## 第一次使用
 
-1. 双击 **SnippetShelf.html**。推荐桌面版 Chrome 或 Edge，无需安装、登录或启动服务器。若打开的是编辑器，请右键选择浏览器打开。
+1. 双击 **XytlxClipNest.html**。推荐桌面版 Chrome 或 Edge，无需安装、登录或启动服务器。若打开的是编辑器，请右键选择浏览器打开。
 2. 从 8 个内置示例里选一条，点击「复制代码」。自动复制受限时按提示手动复制。粘贴到终端前先读懂内容。
 3. 点击「加入团队库」即可编辑副本，也可以「新增片段」。默认只保留在当前页面。**关闭前请保存到本机或导出文件。**
 
-源码包 SnippetShelf-Source.zip 面向开发者。解压后根目录也有可独立打开的 HTML。发行目录的 SHA256SUMS.txt 用于校验两个附件的字节是否与清单一致。没有扩展，也无需开发者模式。
+源码包 XytlxClipNest-Source.zip 面向开发者。解压后根目录也有可独立打开的 HTML。发行目录的 SHA256SUMS.txt 用于校验两个附件的字节是否与清单一致。没有扩展，也无需开发者模式。
 
 ## 两个人怎么共同维护
 
@@ -36,7 +39,7 @@
 - 应用以纯文本显示片段，不运行片段，不发起网络请求。页面和文件没有密码保护。只导入可信来源的文件，其他软件、浏览器扩展和系统剪贴板不受本工具控制。
 - 本机副本使用浏览器的 localStorage，可能受路径、隐私模式、配额或清理数据影响。无法储存时仍可导出。编辑草稿与撤销历史不写入本机副本。避免在多个标签页同时保存，本机检查不能提供跨窗口原子锁。
 - 网页会请求浏览器为未保存工作显示离开提示。浏览器或操作系统可能不显示，强制退出无法保护数据。网页不能确认下载是否真正落盘。
-- 支持 SnippetShelf 格式 v1，UTF-8 JSON。文件和规范化导出均须不超过 4 MiB，上限 1000 条记录（含删除标记）。单条代码 65536、说明 4000、标题 96、作者 48、语言 32，标签最多 12 个、每个 24，长度按 UTF-16 码元计。编辑框采用浏览器的换行规则。长片段会简化着色和行号。
+- 支持 XytlxClipNest 格式 v1，UTF-8 JSON。文件和规范化导出均须不超过 4 MiB，上限 1000 条记录（含删除标记）。单条代码 65536、说明 4000、标题 96、作者 48、语言 32，标签最多 12 个、每个 24，长度按 UTF-16 码元计。编辑框采用浏览器的换行规则。长片段会简化着色和行号。
 - 删除标记与修订编号会累积。临近容量时请备份并另建库。修订关系用于协作，不防恶意篡改。具体规则见 [文件格式](docs/FORMAT.md)。
 
 ## 开发和检查
@@ -55,9 +58,9 @@ node scripts/build.mjs
 
 ```sh
 node scripts/browser.cjs
-node scripts/browser.cjs "../SnippetShelf-0.1.0/SnippetShelf.html"
+node scripts/browser.cjs "../XytlxClipNest-0.1.1/XytlxClipNest.html"
 ```
 
-测试使用临时离线配置。脚本把截图、虚构样例和临时文件放在 .qa 下。请勿提交个人片段库。发行时在干净提交上用 git archive --format=zip --output=../SnippetShelf-0.1.0/SnippetShelf-Source.zip HEAD 打包，另附同版本网页并生成 SHA-256 清单。先核验清单，再解压、复建并测试。
+测试使用临时离线配置。脚本把截图、虚构样例和临时文件放在 .qa 下。请勿提交个人片段库。发行时在干净提交上用 git archive --format=zip --output=../XytlxClipNest-0.1.1/XytlxClipNest-Source.zip HEAD 打包，另附同版本网页并生成 SHA-256 清单。先核验清单，再解压、复建并测试。
 
 [测试记录](docs/TESTING.md) · [版本记录](CHANGELOG.md) · [许可](LICENSE) · [第三方说明](THIRD_PARTY.md)

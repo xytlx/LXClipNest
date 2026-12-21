@@ -26,9 +26,9 @@ SOFTWARE.
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C3sUth+iag3u1dRfJgEBl50uBpC5+cucHCa6QMX5kLk='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RLR/DYz8Z0nqjrnam0SqNeAybzySBEWzFLNhifgKr+A='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SnippetShelf · 团队代码片段库</title>
+<title>XytlxClipNest · 团队代码片段库</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23bb4828'/%3E%3Cpath d='M12 9l-7 7 7 7m8-14 7 7-7 7' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
 <style>*{box-sizing:border-box}
 :root{
@@ -296,7 +296,7 @@ summary{cursor:pointer}
       <path d="M15 11l-7 7 7 7m10-14 7 7-7 7M21 10l-3 16" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
       <path d="M10 30h20" stroke="#ffc8a0" stroke-width="2.4" stroke-linecap="round"/>
     </svg>
-    SnippetShelf
+    XytlxClipNest
   </div>
   <div class="tools">
     <div class="crumb"><span>片段库</span><span data-i="next"></span><strong id="crumb"></strong></div>
@@ -320,7 +320,7 @@ summary{cursor:pointer}
     <div class="foot">
       <button id="guide" class="plain" data-i="help">使用指南</button>
       <div class="safe"><i data-i="shield"></i>离线运行 · 不上传</div>
-      <small>SnippetShelf v0.1.0</small>
+      <small>XytlxClipNest v0.1.1</small>
     </div>
   </aside>
   <section id="library" aria-label="片段列表">
@@ -350,7 +350,7 @@ const text = (s,n) => typeof s === 'string' && s.length <= n && !!s.trim()
 const simple = (s,n) => text(s,n) && !/[\r\n]/.test(s)
 const fields = x => ({title:x.title,language:x.language,author:x.author,tags:x.tags,note:x.note,code:x.code})
 
-function requireValid(ok,msg='片段数据不完整或格式不符。请使用 SnippetShelf 导出的原始文件。'){
+function requireValid(ok,msg='片段数据不完整或格式不符。请使用 XytlxClipNest 导出的原始文件。'){
   if(!ok) throw new Error(msg)
 }
 
@@ -380,7 +380,7 @@ function documentV1(entries){
   requireValid(entries.length<=1000,'每个库最多 1000 条记录（含删除标记）。请将新内容分库存放。')
   const list=entries.map(clean)
   requireValid(new Set(list.map(x=>x.id)).size===list.length,'文件中有重复的片段编号。请重新导出。')
-  return {format:'SnippetShelf',version:1,entries:list}
+  return {format:'XytlxClipNest',version:1,entries:list}
 }
 function checkSize(s){
   requireValid(new TextEncoder().encode(s).length<=MAX_BYTES,'文件超过 4 MiB，无法处理。请缩小片段或分库。')
@@ -394,8 +394,8 @@ function parse(s){
   checkSize(s)
   let doc
   try { doc=JSON.parse(s) } catch { throw new Error('无法读取 JSON。请检查文件是否完整，并选择导出的 .snippets.json 文件。') }
-  requireValid(object(doc) && doc.format==='SnippetShelf','这不是 SnippetShelf 片段库。请选择导出的 .snippets.json 文件。')
-  requireValid(doc.version===1,'不支持此文件版本。请使用支持该版本的 SnippetShelf。')
+  requireValid(object(doc) && ['SnippetShelf','XytlxClipNest'].includes(doc.format),'这不是 XytlxClipNest 片段库。请选择导出的 .snippets.json 文件。')
+  requireValid(doc.version===1,'不支持此文件版本。请使用支持该版本的 XytlxClipNest。')
   requireValid(Object.keys(doc).length===3)
   const {entries}=documentV1(doc.entries)
   serialize(entries) // A compact input must also fit after canonical export.
@@ -916,7 +916,7 @@ $('export').onclick=()=>{
     '<p>请另存新文件，保留旧版备份。把文件放入团队仓库或共享文件夹后，同事即可用「导入合并」读取。</p>',controls('下载 JSON 文件'))
   $('ok').onclick=()=>{
     const link=document.createElement('a')
-    const filename='SnippetShelf-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'-'+uuid().slice(0,6)+'.snippets.json'
+    const filename='XytlxClipNest-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'-'+uuid().slice(0,6)+'.snippets.json'
     link.href=URL.createObjectURL(new Blob([s],{type:'application/json'}))
     link.download=filename
     document.body.append(link)

@@ -1,6 +1,6 @@
-# SnippetShelf 文件格式 v1
+# XytlxClipNest 文件格式 v1
 
-扩展名为 .snippets.json。文件为 UTF-8 JSON 对象，含 format（固定字符串 SnippetShelf）、version（整数 1）和 entries（记录数组）。version 是文件格式版本，应用版本另行维护。顶层和记录不接受额外字段。
+扩展名为 .snippets.json。文件为 UTF-8 JSON 对象，含 format（固定字符串 XytlxClipNest）、version（整数 1）和 entries（记录数组）。version 是文件格式版本，应用版本另行维护。顶层和记录不接受额外字段。
 
 ## 每条记录
 

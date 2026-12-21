@@ -4,7 +4,7 @@ const fs=require('node:fs')
 const path=require('node:path')
 const assert=require('node:assert/strict')
 const {pathToFileURL}=require('node:url')
-const file=path.resolve(process.argv[2] || 'SnippetShelf.html')
+const file=path.resolve(process.argv[2] || 'XytlxClipNest.html')
 const qa=path.resolve('.qa')
 fs.mkdirSync(qa,{recursive:true})
 const work=fs.mkdtempSync(path.join(qa,'trial-'))
@@ -69,7 +69,7 @@ async function beforeLeave(p){
   await d.dismiss()
 }
 async function main(){
-  assert.ok(fs.existsSync(file),'missing standalone SnippetShelf.html')
+  assert.ok(fs.existsSync(file),'missing standalone XytlxClipNest.html')
   console.log(file,work)
   const a=await client('A',process.env.BROWSER_A || 'C:/Program Files/Google/Chrome/Application/chrome.exe')
   const b=await client('B',process.env.BROWSER_B || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe')
