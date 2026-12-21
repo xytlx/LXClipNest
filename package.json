@@ -1,0 +1,16 @@
+{
+  "name":"snippetshelf",
+  "version":"0.1.0",
+  "description":"A portable offline library for sharing code snippets via versioned JSON files",
+  "private":true,
+  "license":"MIT",
+  "type":"module",
+  "engines":{"node":">=20"},
+  "scripts":{
+    "build":"node scripts/build.mjs",
+    "test":"node --test",
+    "check":"node scripts/build.mjs --check && node --test",
+    "browser":"node scripts/browser.cjs"
+  },
+  "devDependencies":{"playwright":"1.62.1"}
+}

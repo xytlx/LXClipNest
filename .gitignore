@@ -1,0 +1,9 @@
+.qa/
+node_modules/
+*.log
+*.snippets.json
+*.local
+.env*
+.DS_Store
+Thumbs.db
+*.zip

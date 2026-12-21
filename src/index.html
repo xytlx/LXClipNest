@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+@@LICENSE@@
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SnippetShelf · 团队代码片段库</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23bb4828'/%3E%3Cpath d='M12 9l-7 7 7 7m8-14 7 7-7 7' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>@@CSS@@</style>
+</head>
+<body spellcheck="false" autocorrect="off" autocapitalize="off">
+<a class="skip" href="#detail">跳到片段内容</a>
+<header>
+  <div class="brand">
+    <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="38" height="38" rx="11" fill="#b94525"/>
+      <path d="M15 11l-7 7 7 7m10-14 7 7-7 7M21 10l-3 16" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 30h20" stroke="#ffc8a0" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    SnippetShelf
+  </div>
+  <div class="tools">
+    <div class="crumb"><span>片段库</span><span data-i="next"></span><strong id="crumb"></strong></div>
+    <button class="plain" id="undo" data-i="undo" disabled>撤销</button>
+    <button id="import" data-i="import">导入合并</button>
+    <input id="file" type="file" accept=".json,application/json" hidden aria-label="选择团队库 JSON 文件">
+    <button id="export" data-i="download">导出文件</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <button class="primary" id="new" data-i="plus">新增片段</button>
+    <nav aria-label="选择片段库">
+      <button id="team" class="nav" data-i="team">团队库<span id="teamCount"></span></button>
+      <button id="demo" class="nav" data-i="box">内置示例<span id="demoCount"></span></button>
+    </nav>
+    <section class="filters">
+      <h2>按语言筛选</h2>
+      <div id="languages"></div>
+    </section>
+    <div class="foot">
+      <button id="guide" class="plain" data-i="help">使用指南</button>
+      <div class="safe"><i data-i="shield"></i>离线运行 · 不上传</div>
+      <small>SnippetShelf v@@VERSION@@</small>
+    </div>
+  </aside>
+  <section id="library" aria-label="片段列表">
+    <div class="find">
+      <label class="search"><span data-i="search"></span><input type="search" id="search" aria-label="搜索片段" placeholder="搜索标题、代码、作者…"><kbd>/</kbd></label>
+      <div class="sortbar">
+        <span id="result" role="status"></span>
+        <label class="select"><span data-i="tag"></span><select id="tags" aria-label="按标签筛选"></select></label>
+        <button id="sort" data-i="sort" class="plain" aria-label="切换排序"></button>
+      </div>
+    </div>
+    <div id="items"></div>
+  </section>
+  <article id="detail" tabindex="-1" aria-label="片段内容"></article>
+  <div id="storage"><span id="state" role="status"></span><button class="plain" id="save" data-i="save">保存到本机</button></div>
+</main>
+<dialog aria-labelledby="dialogTitle" id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请用允许 JavaScript 的浏览器打开本文件。片段内的代码不会执行。</noscript>
+<script>@@SCRIPT@@</script>
+</body></html>

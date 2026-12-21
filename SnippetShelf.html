@@ -1,0 +1,988 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 SnippetShelf contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-C3sUth+iag3u1dRfJgEBl50uBpC5+cucHCa6QMX5kLk='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SnippetShelf · 团队代码片段库</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23bb4828'/%3E%3Cpath d='M12 9l-7 7 7 7m8-14 7 7-7 7' stroke='white' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<style>*{box-sizing:border-box}
+:root{
+  color-scheme:light;--ink:#24262b;--muted:#626670;--line:#e6e6e4;--soft:#f7f7f6;
+  --side:#f6f5f2;--rust:#b24424;--pale:#faeae3;--green:#24705c;--paper:#fff;
+  --mono:"Cascadia Mono",Consolas,"SFMono-Regular",monospace;
+  font:100%/1.55 "Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;
+  color:var(--ink);background:var(--paper)
+}
+body{margin:0;overflow-wrap:anywhere}
+h1,h2,h3,p,pre{margin:0}
+h1{font-size:clamp(1.65rem,2.1vw,2.15rem);line-height:1.36;letter-spacing:-.03em;font-weight:680}
+h2{font-size:1.05rem}
+svg{flex-shrink:0;vertical-align:middle}
+[hidden]{display:none!important}
+button,input,textarea,select{font:inherit;font-size:.9rem;color:inherit}
+input,textarea,select{min-width:0;max-width:100%;background:white;border:1px solid #cccdd1;border-radius:9px;padding:10px 12px}
+button,select{cursor:pointer;touch-action:manipulation}
+button{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;
+  max-width:100%;padding:7px 14px;border:1px solid #dbdbdb;background:#fff;border-radius:9px;
+  font-weight:550;box-shadow:0 1px 2px #25211e09;transition:background .16s,border-color .16s,color .16s
+}
+button:hover{background:#f9f9f8;border-color:#b8b9bc}
+button:active:not(:disabled){filter:brightness(.94)}
+button:disabled{opacity:.5;cursor:default;box-shadow:none}
+:focus-visible,.search:focus-within{outline:3px solid #2476cb;outline-offset:2px}
+button.plain,.nav,button.row,.chip{border-color:transparent;box-shadow:none;background:transparent}
+.plain{padding-inline:10px;color:#50545d}
+.plain:not(:disabled):hover,.nav:hover,.row:hover{background:#22262d0b}
+.primary{background:var(--rust);color:white;border:1px solid #a73f21}
+.primary:hover{background:#99391f;border-color:#92371d}
+.accent{background:#fff8f4;color:#a0391b;border-color:#e9c6b7}
+.accent:hover,.chip:hover{background:var(--pale);border-color:#e3baaa}
+.danger{color:#af3023}
+.destructive,.destructive:hover{background:#ae302b;color:white;border-color:#ae302b}
+small{font-size:.79rem;color:var(--muted)}
+.skip{position:fixed;top:-200px;left:12px;background:white;padding:12px;z-index:5}
+.skip:focus{top:12px}
+body{--rail:clamp(212px,16.7vw,265px);--list:clamp(314px,25vw,395px);--header:76px}
+header,.tools,.brand,.crumb,.safe,.search,.sortbar,.select,.bar,.author,.ops,.meta,.notes h2,.hint,#storage,.dialogHead,.actions,.choices,.choices label{display:flex;align-items:center}
+header{height:var(--header);border-bottom:1px solid var(--line)}
+.brand{gap:11px;padding-left:23px;width:var(--rail);font:700 1.28rem "Segoe UI",system-ui,sans-serif;letter-spacing:-.045em}
+.tools{padding:0 clamp(20px,2.3vw,42px);gap:10px;flex:1}
+.crumb{margin-right:auto;gap:12px;color:var(--muted);font-size:.925rem}
+.crumb svg{width:15px;color:#85888c}
+.crumb strong{color:var(--ink);font-weight:600}
+main{display:grid;grid-template-columns:var(--rail) var(--list) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;height:calc(100dvh - var(--header))}
+main>*{min-width:0}
+aside,#library{grid-row:span 2;border-right:1px solid var(--line);min-height:0;display:flex;flex-direction:column}
+aside{background:var(--side);padding:24px 17px 20px;overflow:auto;scrollbar-width:thin}
+aside>*{flex-shrink:0}
+#new{min-height:46px;font-size:.95rem;box-shadow:0 2px 3px #8b2f1821}
+nav{margin-top:24px;display:grid;gap:4px}
+.nav{justify-content:flex-start;gap:12px;font-weight:500;width:100%;min-height:44px;padding:9px 12px;color:#494b51;text-align:left}
+.nav span{margin-left:auto;font-size:.8rem;color:#67696e;font-variant-numeric:tabular-nums}
+nav [aria-pressed=true]{background:#f7e3d9;color:#973619;font-weight:650}
+nav [aria-pressed=true] span{color:#973619}
+.filters{border-top:1px solid #dededb;margin-top:21px;padding-top:22px;margin-bottom:24px}
+.filters h2{font-size:.78rem;color:var(--muted);margin:0 0 9px 12px;font-weight:500;letter-spacing:.05em}
+#languages{display:grid;gap:1px}
+#languages button{font-size:.875rem}
+#languages [aria-pressed=true]{background:#e9e8e4;color:#292a30;font-weight:650}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--hue);flex:none}
+.nav .dot{margin:0 5px}
+.blue{--hue:#4c8fd2;--fg:#215e9f;--bg:#e5f0fc}
+.gold{--hue:#e9b530;--fg:#785500;--bg:#fff2c4}
+.purple{--hue:#9780dd;--fg:#6751a3;--bg:#efeafe}
+.green{--hue:#49ad8d;--fg:#236954;--bg:#dff4eb}
+.amber{--hue:#e68a50;--fg:#a1491f;--bg:#ffeadb}
+.slate{--hue:#95a3b6;--fg:#424e66;--bg:#e9edf4}
+.foot{margin-top:auto;padding:0 10px}
+#guide{padding-inline:4px;font-weight:500}
+.safe{gap:9px;border-top:1px solid #dededb;margin-top:12px;padding-top:19px;font-size:.82rem;color:var(--green)}
+.safe i{display:flex}
+.foot small{display:block;margin:8px 0 0 27px;font-size:.75rem}
+.find{padding:24px 20px 4px}
+.search{border:1px solid #d9dade;border-radius:10px;padding:0 12px;gap:9px;box-shadow:0 2px 3px #3331;color:var(--muted)}
+.search input{outline:none;flex:1;border:none;padding:11px 0;background:none;color:var(--ink);font-size:.875rem}
+.search kbd{font: .75rem var(--mono);background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:2px 6px}
+.sortbar{padding-top:11px;font-size:.82rem;color:var(--muted);gap:6px}
+#result{margin-right:auto}
+.select{gap:4px;max-width:54%}
+#tags{padding:5px 2px;border:0;font-size:.835rem;color:#41424b}
+#sort{padding:4px 6px;margin-right:-6px}
+#sort[aria-pressed=true]{color:var(--rust);background:var(--pale)}
+#items{padding:3px 12px 16px;overflow:auto;scrollbar-width:thin;text-align:center}
+#items p{margin:32px 0 15px;color:var(--muted);font-size:.92rem}
+.row{width:100%;padding:16px 12px;gap:14px;justify-content:flex-start;text-align:left;border-radius:11px;margin:2px 0}
+.badge{background:var(--bg);color:var(--fg);display:grid;place-items:center;border-radius:10px;min-width:41px;height:41px;font:700 .98rem var(--mono);letter-spacing:-.05em}
+.purple.badge{font-size:.83rem}
+.summary{display:grid;min-width:0;gap:5px}
+.summary strong,.summary small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.summary strong{font-size:.94rem;font-weight:610}
+.summary small{font-weight:400}
+.row svg{visibility:hidden;margin-left:auto;width:15px;color:var(--rust)}
+.row[aria-current=true]{background:#fcf1eb;border-color:#efcaba}
+.row[aria-current=true] strong{color:#943919}
+.row[aria-current=true] svg{visibility:visible}
+#detail{overflow:auto;padding:clamp(24px,2.4vw,44px) clamp(26px,3.1vw,64px);scrollbar-width:thin}
+#detail>*{max-width:1040px;margin-inline:auto}
+#back{display:none}
+.meta,.author,.ops,.bar,.chips,.actions,.tools,.choices,#storage{flex-wrap:wrap}
+.meta{justify-content:space-between;gap:12px;margin-bottom:18px}
+.author{gap:9px;font-size:.855rem;color:var(--muted)}
+.avatar{display:grid;place-items:center;font-size:.83rem;font-weight:600;color:#785039;background:#f2e4d6;width:31px;height:31px;border-radius:50%}
+.ops{gap:5px}
+.chips{margin:13px 0 24px;display:flex;gap:8px}
+.chip{padding:3px 10px;min-height:29px;font-size:.79rem;background:#f1f2f4;color:#525962;border-radius:7px;font-weight:500}
+.panel{background:#21252e;border:1px solid #20232b;border-radius:14px;color:#f1f3f7;overflow:hidden;box-shadow:0 5px 12px #171c2612}
+.bar{gap:12px;padding:10px 18px 10px 23px;border-bottom:1px solid #393d46;background:#292d37}
+.codeLang{display:inline-flex;align-items:center;gap:10px;font:600 .91rem var(--mono)}
+.bar small{color:#b6bdca;font-size:.78rem}
+.bar button{color:#f9f9fa;min-height:34px;padding:5px 11px;font-size:.8rem;border-color:#565965;background:#393d47;box-shadow:none;border-radius:7px}
+.bar button:hover,.bar button.plain:hover{background:#494e5b}
+.bar svg{width:16px}
+#wrap{margin-left:auto;background:transparent;border-color:transparent;color:#b7bdc7;padding:5px}
+#wrap[aria-pressed=true]{color:#f8bd92}
+pre{white-space:pre;tab-size:4;overflow:auto;font: .93rem/1.85 var(--mono);counter-reset:line}
+.panel pre{padding:21px 23px;max-height:56vh;scrollbar-color:#676e80 #262a35}
+.panel pre:focus-visible{outline-offset:-4px}
+pre.wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.line{display:inline-block;vertical-align:top;position:relative;min-width:100%;min-height:1.85em;padding-left:42px}
+.line::before{content:counter(line);counter-increment:line;position:absolute;left:0;width:20px;text-align:right;color:#9099aa;user-select:none;font-size:.84rem}
+.tok-comment{color:#a0acbe}
+.tok-string{color:#b8dea1}
+.tok-number{color:#f1bd83}
+.tok-keyword{color:#e6a9ef}
+.tok-function{color:#91ceff}
+.notes{margin:28px 0}
+.notes h2{gap:9px;font-size:1.03rem}
+.notes h2 svg{color:var(--rust)}
+.notes p,.hint{color:#555c65;font-size:.925rem;line-height:1.85}
+.notes p{white-space:pre-wrap;margin-top:12px}
+.hint{padding-top:19px;border-top:1px solid var(--line);gap:10px;font-size:.82rem;color:var(--muted)}
+#storage{border-top:1px solid var(--line);padding:8px clamp(16px,2.35vw,40px);font-size:.81rem;gap:8px;color:var(--muted);justify-content:space-between}
+#save{font-size:.85rem}
+.warn{color:#a23c1d;font-weight:600}
+.empty{text-align:center;padding:15vh 0 24px}
+.empty>svg{width:40px;height:40px;color:var(--rust)}
+.empty h1{font-size:1.35rem;margin:15px 0}
+.empty p{max-width:25em;margin:0 auto 22px;color:var(--muted)}
+dialog{border:none;border-radius:18px;box-shadow:0 25px 100px #15192438;width:min(510px,94vw);max-width:94vw;max-height:92dvh;color:var(--ink);background:white;padding:0;overflow:auto}
+dialog::backdrop{background:#161c2b66}
+dialog.wide{width:min(690px,94vw)}
+dialog.compareDialog{width:min(960px,94vw)}
+.dialogHead,.actions{padding:16px 24px;gap:10px}
+.dialogHead{justify-content:space-between;border-bottom:1px solid var(--line)}
+.dialogHead h2{font-size:1.18rem}
+#close{margin-right:-8px}
+.body{padding:20px 24px;font-size:.945rem;line-height:1.75}
+.body p,.body ol{color:#505660;margin:0 0 14px}
+.body p:last-child{margin:0}
+.body ol{padding-left:1.55em}
+.body h3{font-size:1rem;margin-bottom:6px}
+.body .notice,#problem,#discard{background:#fff1e6;color:#8d3821;border-radius:10px;padding:13px;margin:8px 0}
+.actions{justify-content:flex-end;border-top:1px solid var(--line)}
+.editor,.editor label{display:grid;gap:12px;min-width:0}
+.editor label{gap:5px;font-size:.88rem;font-weight:550}
+.editor input,textarea{width:100%;font-weight:400}
+.pair,.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+textarea{resize:vertical;min-height:82px;display:block}
+#code,#manual{min-height:150px;font-family:var(--mono);line-height:1.6;tab-size:4}
+#discard button{margin-left:8px}
+fieldset,details{min-inline-size:0;border:1px solid #dadce1;border-radius:12px;padding:13px 16px;margin:14px 0}
+legend{color:var(--rust);padding:0 .6em;font-weight:600}
+fieldset section,details section{margin:7px 0;background:var(--soft);padding:14px;border-radius:9px;font-size:.86rem}
+.body small{display:block;margin-bottom:8px}
+.compare p,.body .note{white-space:pre-wrap}
+.body pre{white-space:pre-wrap;max-height:28vh;line-height:1.6;background:#262b34;color:white;padding:12px;border-radius:8px;margin:8px 0}
+.choices{gap:10px;margin-top:12px}
+.choices label{border-radius:9px;border:1px solid #d7d9dc;gap:7px;cursor:pointer;padding:7px 11px;min-height:44px}
+.choices label:has(:checked){background:var(--pale);border-color:var(--rust)}
+.choices input{accent-color:var(--rust);width:17px;height:17px;margin:0}
+summary{cursor:pointer}
+.filename{font: .89rem/1.6 var(--mono)}
+#toast{position:fixed;z-index:2;bottom:64px;left:50%;transform:translateX(-50%);background:#282b30;color:white;padding:12px 18px;border-radius:10px;font-size:.9rem;width:max-content;max-width:90%;pointer-events:none;box-shadow:0 6px 30px #0002}
+@media(min-width:951px) and (max-height:930px){
+  #items .row{margin-block:1px;padding-block:clamp(6px,calc(6vh - 39px),16px)}
+}
+@media(min-width:951px) and (max-height:870px){
+  .hint{padding-top:10px}
+  .notes{margin-bottom:14px}
+  .notes p{margin-top:7px}
+}
+@media(min-width:951px) and (max-height:800px){
+  body{--header:68px}
+  #detail{padding-block:21px}
+  .meta{margin-bottom:12px}
+  .chips{margin:10px 0 16px}
+  .notes{margin-block:15px 12px}
+  .panel pre{padding-block:14px}
+  .filters{margin-bottom:12px}
+  aside{padding-block:18px}
+  nav{margin-top:18px}
+}
+@media(max-width:1100px){
+  body{--rail:198px;--list:280px}
+  .brand{padding-left:15px;font-size:1.16rem}
+  aside{padding:20px 12px}
+  .find{padding:20px 12px 4px}
+  .row{padding:14px 8px;gap:9px}
+  #items{padding-inline:8px}
+  #detail{padding:22px}
+  .bar{padding:10px 14px;gap:8px}
+  .panel pre{padding:16px 12px}
+  .line{padding-left:32px}
+}
+@media(max-width:950px){
+  .crumb{display:none}
+  .tools{justify-content:flex-end}
+  main{grid-template-columns:var(--list) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;height:auto;min-height:calc(100dvh - var(--header))}
+  aside{grid-column:1/-1;grid-row:auto;display:flex;flex-flow:row wrap;align-items:center;gap:10px;padding:12px 18px;border:0;border-bottom:1px solid var(--line);overflow:visible}
+  nav,.foot,.safe,#languages{display:flex;margin:0;align-items:center;gap:8px;flex-wrap:wrap}
+  .nav{width:auto;gap:6px;padding-inline:9px}
+  .foot{margin-left:auto;padding:0}
+  .foot small,.filters h2{display:none}
+  .safe{padding:0;border:0}
+  .filters{border:0;order:5;width:100%;margin:0;padding:0}
+  #languages{gap:4px}
+  #languages .nav{padding:5px;min-height:36px}
+  #items{max-height:calc(100dvh - 140px)}
+  .pair,.compare{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:760px){
+  header{height:auto;flex-wrap:wrap;padding:12px 14px;gap:12px}
+  .brand{padding:0;width:auto}
+  .tools{padding:0;gap:6px;justify-content:flex-start;flex:auto}
+  .tools button{padding:7px 9px;font-size:.84rem;gap:5px}
+  main{display:block;height:auto}
+  aside{padding:14px;gap:8px}
+  .foot{margin:0;width:100%;justify-content:space-between}
+  .filters{border-top:1px solid var(--line);padding-top:8px}
+  #languages .nav{font-size:.81rem}
+  #languages .nav span{display:none}
+  #library{border-right:0;border-bottom:1px solid var(--line)}
+  .find{padding:14px 16px 0}
+  #items{max-height:40dvh;padding:5px 12px 12px}
+  #detail{padding:16px}
+  #back{display:flex;margin:0 0 10px;padding-left:0}
+  .meta{gap:8px}
+  .bar small{display:none}
+  .notes{margin:22px 0}
+  #storage{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+  .dialogHead,.body,.actions{padding:14px 16px}
+  .select{max-width:60%}
+  .sortbar{flex-wrap:wrap}
+  .row{padding:11px;gap:12px}
+  .empty{padding-top:20px}
+  .search kbd{display:none}
+  #toast{bottom:16px}
+}
+@media(pointer:coarse){
+  button,.chip,#languages .nav,.bar button,select{min-height:44px;min-width:44px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body spellcheck="false" autocorrect="off" autocapitalize="off">
+<a class="skip" href="#detail">跳到片段内容</a>
+<header>
+  <div class="brand">
+    <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+      <rect x="1" y="1" width="38" height="38" rx="11" fill="#b94525"/>
+      <path d="M15 11l-7 7 7 7m10-14 7 7-7 7M21 10l-3 16" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M10 30h20" stroke="#ffc8a0" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    SnippetShelf
+  </div>
+  <div class="tools">
+    <div class="crumb"><span>片段库</span><span data-i="next"></span><strong id="crumb"></strong></div>
+    <button class="plain" id="undo" data-i="undo" disabled>撤销</button>
+    <button id="import" data-i="import">导入合并</button>
+    <input id="file" type="file" accept=".json,application/json" hidden aria-label="选择团队库 JSON 文件">
+    <button id="export" data-i="download">导出文件</button>
+  </div>
+</header>
+<main>
+  <aside>
+    <button class="primary" id="new" data-i="plus">新增片段</button>
+    <nav aria-label="选择片段库">
+      <button id="team" class="nav" data-i="team">团队库<span id="teamCount"></span></button>
+      <button id="demo" class="nav" data-i="box">内置示例<span id="demoCount"></span></button>
+    </nav>
+    <section class="filters">
+      <h2>按语言筛选</h2>
+      <div id="languages"></div>
+    </section>
+    <div class="foot">
+      <button id="guide" class="plain" data-i="help">使用指南</button>
+      <div class="safe"><i data-i="shield"></i>离线运行 · 不上传</div>
+      <small>SnippetShelf v0.1.0</small>
+    </div>
+  </aside>
+  <section id="library" aria-label="片段列表">
+    <div class="find">
+      <label class="search"><span data-i="search"></span><input type="search" id="search" aria-label="搜索片段" placeholder="搜索标题、代码、作者…"><kbd>/</kbd></label>
+      <div class="sortbar">
+        <span id="result" role="status"></span>
+        <label class="select"><span data-i="tag"></span><select id="tags" aria-label="按标签筛选"></select></label>
+        <button id="sort" data-i="sort" class="plain" aria-label="切换排序"></button>
+      </div>
+    </div>
+    <div id="items"></div>
+  </section>
+  <article id="detail" tabindex="-1" aria-label="片段内容"></article>
+  <div id="storage"><span id="state" role="status"></span><button class="plain" id="save" data-i="save">保存到本机</button></div>
+</main>
+<dialog aria-labelledby="dialogTitle" id="modal"></dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>请用允许 JavaScript 的浏览器打开本文件。片段内的代码不会执行。</noscript>
+<script>'use strict';
+// Version 1 stores current values plus revision IDs, never the contents of old revisions.
+const MAX_BYTES = 4 * 1024 * 1024
+const uuid = () => crypto.randomUUID()
+const isId = s => typeof s === 'string' && /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(s)
+const object = v => v && typeof v === 'object' && !Array.isArray(v)
+const text = (s,n) => typeof s === 'string' && s.length <= n && !!s.trim()
+const simple = (s,n) => text(s,n) && !/[\r\n]/.test(s)
+const fields = x => ({title:x.title,language:x.language,author:x.author,tags:x.tags,note:x.note,code:x.code})
+
+function requireValid(ok,msg='片段数据不完整或格式不符。请使用 SnippetShelf 导出的原始文件。'){
+  if(!ok) throw new Error(msg)
+}
+
+function clean(x){
+  requireValid(object(x) && isId(x.id) && isId(x.rev) && typeof x.deleted === 'boolean')
+  requireValid(Array.isArray(x.ancestors) && x.ancestors.every(isId) &&
+    new Set([...x.ancestors,x.rev]).size === x.ancestors.length+1)
+  requireValid(typeof x.updatedAt === 'string' && Number.isFinite(Date.parse(x.updatedAt)) &&
+    new Date(x.updatedAt).toISOString() === x.updatedAt)
+  const head={id:x.id,rev:x.rev,ancestors:x.ancestors,updatedAt:x.updatedAt,deleted:x.deleted}
+  if(!x.deleted){
+    requireValid(simple(x.title,96) && simple(x.language,32) && simple(x.author,48),
+      '请填写标题、语言和作者。最多分别为 96、32 和 48 个字符。')
+    requireValid(Array.isArray(x.tags) && x.tags.length<=12 &&
+      x.tags.every(t=>simple(t,24) && !/[,，]/.test(t)) && new Set(x.tags).size===x.tags.length,
+      '最多填写 12 个不重复的标签，每个不超过 24 个字符。')
+    requireValid(typeof x.note==='string' && x.note.length<=4000 && text(x.code,65536),
+      '请填写有效代码，最多 65536 个字符。使用说明最多 4000 个字符。')
+    Object.assign(head,fields(x))
+  }
+  requireValid(Object.keys(head).length===Object.keys(x).length)
+  return head
+}
+
+function documentV1(entries){
+  requireValid(Array.isArray(entries))
+  requireValid(entries.length<=1000,'每个库最多 1000 条记录（含删除标记）。请将新内容分库存放。')
+  const list=entries.map(clean)
+  requireValid(new Set(list.map(x=>x.id)).size===list.length,'文件中有重复的片段编号。请重新导出。')
+  return {format:'SnippetShelf',version:1,entries:list}
+}
+function checkSize(s){
+  requireValid(new TextEncoder().encode(s).length<=MAX_BYTES,'文件超过 4 MiB，无法处理。请缩小片段或分库。')
+}
+function serialize(entries){
+  const s=JSON.stringify(documentV1(entries),null,2)+'\n'
+  checkSize(s)
+  return s
+}
+function parse(s){
+  checkSize(s)
+  let doc
+  try { doc=JSON.parse(s) } catch { throw new Error('无法读取 JSON。请检查文件是否完整，并选择导出的 .snippets.json 文件。') }
+  requireValid(object(doc) && doc.format==='SnippetShelf','这不是 SnippetShelf 片段库。请选择导出的 .snippets.json 文件。')
+  requireValid(doc.version===1,'不支持此文件版本。请使用支持该版本的 SnippetShelf。')
+  requireValid(Object.keys(doc).length===3)
+  const {entries}=documentV1(doc.entries)
+  serialize(entries) // A compact input must also fit after canonical export.
+  return entries
+}
+
+function change(previous,data,other=null){
+  const lineage=[previous,other].filter(Boolean).flatMap(x=>[...x.ancestors,x.rev])
+  return clean({id:previous?.id??uuid(),rev:uuid(),ancestors:[...new Set(lineage)],
+    updatedAt:new Date().toISOString(),deleted:!data,...(data?fields(data):{})})
+}
+function undoChange(entries,previous,id){
+  return entries.map(x=>x.id===id?change(x,previous):x)
+}
+
+function matches(x,query,language,tag){
+  if(x.deleted || (language && x.language!==language) || (tag && !x.tags.includes(tag))) return false
+  const haystack=[x.title,x.author,x.language,x.note,...x.tags,x.code].join('\n').toLowerCase()
+  return query.trim().toLowerCase().split(/\s+/).every(word=>haystack.includes(word))
+}
+
+// Clocks are for display only. Require the full known ancestry on a fast forward.
+function classify(local,remote){
+  if(!local) return 'new'
+  const broken='相同修订的内容或历史不一致。请从可信来源重新导出，不要手改文件。'
+  if(local.rev===remote.rev){
+    requireValid(JSON.stringify(clean(local))===JSON.stringify(clean(remote)),broken)
+    return 'same'
+  }
+  const descends=(a,b)=>{
+    const chain=new Set(a.ancestors)
+    if(!chain.has(b.rev)) return false
+    requireValid(b.ancestors.every(rev=>chain.has(rev)),broken)
+    return true
+  }
+  if(descends(remote,local)) return remote.deleted?'delete':'update'
+  if(descends(local,remote)) return 'old'
+  return 'conflict'
+}
+function review(entries,incoming){
+  const current=new Map(entries.map(x=>[x.id,x]))
+  return incoming.map(remote=>{
+    const local=current.get(remote.id)
+    return {kind:classify(local,remote),local,remote}
+  })
+}
+
+function merge(entries,plan,choices){
+  const out=new Map(entries.map(x=>[x.id,x]))
+  for(const {kind,local,remote} of plan){
+    const id=remote.id
+    if(kind==='new'||kind==='delete'||kind==='update') out.set(id,remote)
+    if(kind!=='conflict') continue
+    const action=choices[id]
+    requireValid(['local','remote','both'].includes(action),'每处冲突都要选择保留方式。')
+    let chosen=action==='remote'?remote:local
+    if(action==='both'){
+      requireValid(!local.deleted || !remote.deleted)
+      // With a deletion preserve the tombstone under its old ID and fork the live text.
+      if(remote.deleted) chosen=remote
+      const copy=change(null,chosen===local?remote:local)
+      out.set(copy.id,copy)
+    }
+    out.set(id,change(local,chosen.deleted?null:chosen,remote))
+  }
+  const result=[...out.values()]
+  serialize(result)
+  return result
+}
+
+// Built-in content is read-only. Adding a sample creates an independent team entry.
+const examples=[
+  ['列表去重，保留原顺序','Python','林知远',['数据处理','列表'],
+    '把列表传给 unique，每个值只保留第一次出现的位置。适用于字符串、数字等可哈希元素。示例中的「北京」会保留一次，城市的先后顺序不变。',
+    `def unique(items):
+    """去除重复项，保留首次出现的顺序。"""
+    return list(dict.fromkeys(items))
+
+cities = ["北京", "上海", "北京", "杭州"]
+result = unique(cities)
+
+print(result)  # ['北京', '上海', '杭州']`],
+  ['防抖处理输入事件','JavaScript','陈一然',['前端','搜索'],
+    '适合搜索框。用户停下输入 300 毫秒后，才会调用传入的函数。在组件卸载时记得移除事件监听。',
+    `function debounce(fn, wait = 300) {
+  let timer
+  return function (...args) {
+    clearTimeout(timer)
+    timer = setTimeout(() => fn.apply(this, args), wait)
+  }
+}
+
+const onSearch = debounce(value => console.log(value))`],
+  ['按天统计订单量','SQL','周安',['数据处理','报表'],
+    '适用于 PostgreSQL。将 orders 和 created_at 换成实际的订单表名与创建时间字段。跨时区数据需要先统一时区。',
+    `SELECT
+  CAST(created_at AS date) AS day,
+  COUNT(*) AS orders_count
+FROM orders
+GROUP BY CAST(created_at AS date)
+ORDER BY day DESC;`],
+  ['查看最近的提交记录','Shell','林知远',['Git','命令行'],
+    '在已有的 Git 仓库目录中查看最近 10 次提交。每行显示简短编号、日期、作者和提交说明。',
+    `git log -10 --date=short \\
+  --pretty=format:"%h  %ad  %an  %s"`],
+  ['读取 UTF-8 文本文件','Python','周安',['文件','文本'],
+    '在本地脚本中读取 notes.txt。将文件名替换为实际路径，确认文件使用 UTF-8 编码。',
+    `from pathlib import Path
+
+path = Path("notes.txt")
+if path.is_file():
+    content = path.read_text(encoding="utf-8")
+    print(content)`],
+  ['多行文字省略显示','CSS','陈一然',['前端','排版'],
+    '给卡片摘要元素添加 summary 类。内容超出三行会截断，请同时提供展开完整文字的入口。',
+    `.summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}`],
+  ['统一编辑器缩进','JSON','林知远',['配置','编辑器'],
+    '适用于 VS Code 的 settings.json。已有配置时只合并需要的字段，保留团队其他设置。',
+    `{
+  "editor.insertSpaces": true,
+  "editor.tabSize": 2,
+  "editor.detectIndentation": false
+}`],
+  ['格式化人民币金额','JavaScript','周安',['前端','格式化'],
+    '将以元为单位的数值传给 format 函数，用于页面展示。金额计算应另行处理精度。',
+    `const currency = new Intl.NumberFormat("zh-CN", {
+  style: "currency",
+  currency: "CNY"
+})
+
+console.log(currency.format(1234.5))`]
+].map(([title,language,author,tags,note,code],i)=>({
+  id:'example-'+i,title,language,author,tags,note,code
+}))
+
+const $=id=>document.getElementById(id)
+const paths={
+  next:'M9 5l7 7-7 7',undo:'M9 4L3 10l6 6M4 10h10a6 6 0 010 12h-3',
+  import:'M12 15V3M7 8l5-5 5 5M4 14v5q0 2 2 2h12q2 0 2-2v-5',
+  download:'M12 3v12M7 10l5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4',
+  plus:'M12 4v16M4 12h16',team:'M3 6q0-2 2-2h5l2 3h7q2 0 2 2v9q0 2-2 2H5q-2 0-2-2zM3 10h18',
+  box:'M12 2l10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5',
+  help:'M22 12a10 10 0 11-20 0 10 10 0 1120 0M9 9a3 3 0 116 0c0 2-3 2-3 5m0 3v.1',
+  shield:'M12 2L4 5v6q0 7 8 11 8-4 8-11V5zM8.5 11.5l2.5 2.5 4.5-5',
+  search:'M18 10.5a7.5 7.5 0 11-15 0 7.5 7.5 0 1115 0M16 16l5 5',
+  tag:'M3 3h9l9 9-9 9-9-9zM8 8h.1',sort:'M7 20V4L3 8m14-4v16l4-4M7 4l4 4m6 12l-4-4',
+  save:'M3 3h13l5 5v13H3zM7 3v6h9V3M7 21v-7h10v7',
+  copy:'M9 9h12v12H9zM5 15H3V3h12v2',close:'M6 6l12 12M6 18L18 6',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  book:'M12 6q-4-3-10-2v15q6-1 10 2 4-3 10-2V4q-6-1-10 2zm0 0v15',
+  edit:'M4 16L17 3l4 4L8 20l-5 1zM14 6l4 4',
+  trash:'M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7',
+  wrap:'M3 5h18M3 11h14a4 4 0 010 8h-5l3-3m-3 3 3 3M3 19h4',
+  code:'M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16',
+  check:'M4 12l5 5 11-11', back:'M20 12H4l7-7m-7 7 7 7'
+}
+const icon=name=>'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+document.querySelectorAll('[data-i]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.i)))
+const langs=new Map([['python',['Py','blue']],['javascript',['JS','gold']],['sql',['SQL','purple']],
+  ['shell',['>_','green']],['bash',['>_','green']],['css',['#','blue']],['json',['{ }','amber']],
+  ['html',['<>','amber']],['typescript',['TS','blue']],['java',['J','amber']],['go',['Go','green']]])
+const lang=x=>langs.get(x.toLowerCase())||['</>','slate']
+const timeOf=x=>new Date(x.updatedAt).toLocaleString('zh-CN',{hour12:false})
+const live=arr=>arr.filter(x=>!x.deleted)
+const modal=$('modal')
+let timer
+function toast(message){
+  clearTimeout(timer)
+  $('toast').textContent=message
+  $('toast').hidden=false
+  timer=setTimeout(()=>$('toast').hidden=true,3300)
+}
+let onCancel, draft=false
+function closeModal(){
+  draft=false
+  modal.close()
+  modal.replaceChildren()
+}
+modal.oncancel=e=>{e.preventDefault();onCancel()}
+function dialog(title,content,buttons='',size='',cancel=closeModal){
+  $('toast').hidden=true
+  onCancel=cancel
+  modal.className=size
+  modal.innerHTML='<div class="dialogHead"><h2 id="dialogTitle">'+esc(title)+'</h2><button class="plain" id="close" aria-label="关闭">'+icon('close')+'</button></div>'+
+    '<div class="body">'+content+'<p id="problem" role="alert" hidden></p></div>'+
+    (buttons?'<div class="actions">'+buttons+'</div>':'')
+  $('close').onclick=cancel
+  if($('cancel')) $('cancel').onclick=cancel
+  if(!modal.open) modal.showModal()
+  modal.scrollTop=0
+  ;(modal.querySelector('[autofocus]') || $('close')).focus()
+}
+const controls=(name,style='primary')=>'<button id="cancel">取消</button><button id="ok" class="'+style+'">'+name+'</button>'
+function problem(message){
+  $('problem').hidden=false
+  $('problem').textContent=message
+  $('problem').scrollIntoView({block:'nearest'})
+}
+function report(message){
+  dialog('未更改团队库','<p>'+esc(message)+'</p>','<button class="primary" id="cancel">知道了</button>')
+}
+
+// Keep the personal, optional snapshot separate from the downloadable team file.
+const storageKey='SnippetShelf.team.v1'
+let entries=[], saved=null, exported=null, blocked=false
+let demo=true, selected='', language='', tag='', byTitle=false, limit=50, wrap=true
+const historyStack=[]
+const dirty=()=>{const state=serialize(entries);return state!==saved && state!==exported && !(entries.length===0 && !saved)}
+window.addEventListener('beforeunload',e=>{
+  if(draft||dirty()){e.preventDefault();e.returnValue=true}
+})
+function status(){
+  const changed=dirty()
+  $('state').className=changed?'warn':''
+  $('state').textContent=changed?'团队库有未保存的更改':saved!==null && serialize(entries)===saved?'已保存到此浏览器':
+    exported?'已确认下载团队库':'默认仅本页保留，关闭前请保存或导出'
+  $('save').innerHTML=icon('save')+(saved!==null?'本机副本':'保存到本机')
+  $('save').disabled=blocked || (!entries.length && saved===null)
+  $('export').disabled=!entries.length
+  $('undo').disabled=!historyStack.length
+  $('undo').title=historyStack.length?'撤销'+historyStack.at(-1).label:'暂无可撤销的操作'
+}
+function go(isDemo,id=''){
+  demo=isDemo
+  $('search').value=language=tag=''
+  selected=id
+  limit=50
+  $('items').scrollTop=0
+  render()
+  const row=$('items').querySelector('[aria-current="true"]')
+  if(row && !narrow()) row.scrollIntoView({block:'nearest'})
+}
+function commit(next,record,id){
+  serialize(next)
+  historyStack.push(record)
+  if(historyStack.length>20) historyStack.shift()
+  entries=next
+  closeModal()
+  go(false,id)
+}
+// Before data leaves the page, rollback can be exact. After that, peers
+// may know the revision, so a correction must have a new revision ID.
+function markShared(){
+  for(const action of historyStack) if(action.id) delete action.snapshot
+}
+function write(previous,data){
+  try{
+    const x=change(previous,data)
+    const next=previous?entries.map(y=>y.id===x.id?x:y):[x,...entries]
+    const label=!previous?'新增':data?'编辑':'删除'
+    commit(next,{id:x.id,previous,label,snapshot:entries},x.id)
+    toast('已'+label+'，可撤销')
+  }catch(e){if(modal.open) problem(e.message);else report(e.message)}
+}
+$('undo').onclick=()=>{
+  const record=historyStack.at(-1)
+  if(!record) return
+  try{
+    const next=record.snapshot || undoChange(entries,record.previous,record.id)
+    serialize(next)
+    historyStack.pop()
+    entries=next
+    go(false,record.id)
+    toast('已撤销'+record.label+'。已下载的文件和本机副本不会改变。')
+  }catch(e){report(e.message)}
+}
+
+const narrow=()=>matchMedia('(max-width: 760px)').matches
+function showDetail(){
+  if(narrow()){
+    $('detail').scrollIntoView({block:'start'})
+    $('detail').focus({preventScroll:true})
+  }
+}
+function render(){
+  const team=live(entries)
+  const list=demo?examples:team
+  $('teamCount').textContent=team.length
+  $('demoCount').textContent=examples.length
+  $('team').setAttribute('aria-pressed',!demo)
+  $('demo').setAttribute('aria-pressed',demo)
+  $('crumb').textContent=demo?'内置示例':'团队库'
+  const counts=new Map()
+  for(const x of list) counts.set(x.language,(counts.get(x.language)||0)+1)
+  const all=['',...counts.keys()]
+  $('languages').innerHTML=all.map(l=>'<button class="nav" aria-pressed="'+(l===language)+'">'+
+    (l?'<i class="dot '+lang(l)[1]+'"></i>'+esc(l):icon('grid')+'全部语言')+'<span>'+(l?counts.get(l):list.length)+'</span></button>').join('')
+  ;[...$('languages').children].forEach((el,i)=>el.onclick=()=>{
+    language=all[i];limit=50;selected='';render()
+    $('languages').children[i].focus({preventScroll:true})
+  })
+  const tags=[...new Set(list.flatMap(x=>x.tags))]
+  $('tags').replaceChildren(new Option('全部标签',''),...tags.map(t=>new Option(t,t)))
+  $('tags').value=tag
+  filter()
+  status()
+}
+function filter(){
+  const all=demo?examples:live(entries)
+  const titles=new Map()
+  for(const x of all) titles.set(x.title,(titles.get(x.title)||0)+1)
+  const found=all.filter(x=>matches(x,$('search').value,language,tag))
+  if(byTitle) found.sort((a,b)=>a.title.localeCompare(b.title,'zh-CN'))
+  $('sort').title=byTitle?'当前按标题排列，点击恢复库中顺序':'当前按库中顺序，点击按标题排列'
+  $('sort').setAttribute('aria-pressed',byTitle)
+  $('result').textContent=found.length+' 个片段'
+  if(!found.some(x=>x.id===selected)) selected=found[0]?.id
+  const view=found.slice(0,Math.max(limit,found.findIndex(x=>x.id===selected)+1))
+  $('items').innerHTML=view.map(x=>{
+    const [abbr,color]=lang(x.language)
+    const subtitle=titles.get(x.title)>1?x.rev.slice(0,8)+' · '+x.author:x.language+' · '+(x.tags[0]||x.author)
+    return '<button class="row" aria-current="'+(selected===x.id)+'"><span class="badge '+color+'">'+esc(abbr)+'</span>'+
+      '<span class="summary"><strong>'+esc(x.title)+'</strong><small>'+esc(subtitle)+'</small></span>'+icon('next')+'</button>'
+  }).join('')
+  ;[...$('items').children].forEach((b,i)=>b.onclick=()=>{
+    selected=view[i].id
+    for(const row of $('items').querySelectorAll('.row')) row.setAttribute('aria-current',row===b)
+    detail(view[i]);showDetail()
+  })
+  if(found.length>view.length){
+    $('items').insertAdjacentHTML('beforeend','<button id="more">再显示 50 个</button>')
+    $('more').onclick=()=>{limit=view.length+50;filter();$('items').children[view.length].focus()}
+  }
+  if(!found.length){
+    $('items').innerHTML=all.length?'<p>没有匹配的片段</p><button id="clear">清除筛选</button>':'<p>团队库还是空的</p>'
+    if($('clear')) $('clear').onclick=()=>go(demo)
+  }
+  detail(found.find(x=>x.id===selected),all.length)
+}
+$('search').oninput=()=>{limit=50;selected='';filter()}
+$('tags').onchange=()=>{limit=50;tag=$('tags').value;selected='';filter()}
+$('sort').onclick=()=>{byTitle=!byTitle;filter()}
+$('team').onclick=()=>go(false)
+$('demo').onclick=()=>go(true)
+document.addEventListener('keydown',e=>{
+  if(modal.open || e.ctrlKey || e.metaKey || e.altKey || e.target.matches('input,textarea,select')) return
+  if(e.key==='/'){e.preventDefault();$('search').focus()}
+})
+
+// Highlight a few lexical tokens for reading. Every source slice is escaped.
+function highlight(line,language){
+  if(line.length>2000) return esc(line)
+  const comments=/^(python|shell|bash)$/i.test(language)?/#.*|\/\/.*|-- .*/g:/\/\/.*|-- .*/g
+  const parts=/"""[^"]*"""|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\b(?:def|return|import|from|if|else|function|const|let|new|SELECT|AS|FROM|ORDER|GROUP|BY|DESC)\b|\b\w+(?=\()|\b\d+\b/g
+  const re=new RegExp(comments.source+'|'+parts.source,'g')
+  let html='',start=0
+  for(const m of line.matchAll(re)){
+    const w=m[0]
+    const type=/^(#|\/\/|-- )/.test(w)?'comment':/^["']/.test(w)?'string':/^\d/.test(w)?'number':line[m.index+w.length]==='('?'function':'keyword'
+    html+=esc(line.slice(start,m.index))+'<span class="tok-'+type+'">'+esc(w)+'</span>'
+    start=m.index+w.length
+  }
+  return html+esc(line.slice(start))
+}
+function detail(x,total){
+  const el=$('detail')
+  el.scrollTop=0
+  if(!x){
+    el.innerHTML='<div class="empty">'+icon(total?'search':'team')+'<h1>'+(total?'换个关键词试试':'创建你的团队库')+'</h1><p>'+
+      (total?'搜索范围包括标题、代码、作者、标签、语言和说明。':'点击「新增片段」开始记录，或用「导入合并」打开同事发来的 JSON 文件。')+'</p>'+
+      (total?'':'<button id="try">浏览内置示例</button>')+'</div>'
+    if($('try')) $('try').onclick=()=>go(true)
+    return
+  }
+  const lines=x.code.split('\n')
+  const code=lines.length>1200||x.code.length>24000?esc(x.code):lines.map(s=>'<span class="line">'+highlight(s,x.language)+'</span>').join('\n')
+  const actions=demo?'<button id="add" class="accent">'+icon('plus')+'加入团队库</button>':
+    '<button id="edit">'+icon('edit')+'编辑</button><button id="delete" class="plain danger">'+icon('trash')+'删除</button>'
+  el.innerHTML='<button class="plain" id="back">'+icon('back')+'返回列表</button>'+
+    '<div class="meta"><div class="author"><span class="avatar">'+esc(Array.from(x.author)[0])+'</span>'+esc(x.author)+
+    '<span class="divide">·</span>'+(demo?'示例作者':esc(timeOf(x))+' · '+esc(x.rev.slice(0,8)))+'</div><div class="ops">'+actions+'</div></div>'+
+    '<h1>'+esc(x.title)+'</h1><div class="chips">'+x.tags.map(t=>'<button class="chip"># '+esc(t)+'</button>').join('')+'</div>'+
+    '<section class="panel"><div class="bar"><span class="codeLang"><i class="dot '+lang(x.language)[1]+'"></i>'+esc(x.language)+'</span>'+
+    '<small>'+lines.length+' 行</small><button id="wrap" class="plain" aria-label="自动换行" title="自动换行" aria-pressed="'+wrap+'">'+icon('wrap')+'</button>'+
+    '<button id="copy">'+icon('copy')+'复制代码</button></div>'+
+    '<pre tabindex="0" class="'+(wrap?'wrap':'')+'"><code>'+code+'</code></pre></section>'+
+    '<section class="notes"><h2>'+icon('book')+'使用说明</h2><p>'+esc(x.note||'还没有使用说明。编辑片段时可以补充使用条件和示例。')+'</p></section>'+
+    (demo?'<div class="hint">'+icon('box')+'<span>示例不会随团队库导出。加入团队库后即可编辑和分享。</span></div>':'')
+  $('back').onclick=()=>{$('library').scrollIntoView();$('search').focus({preventScroll:true})}
+  el.querySelectorAll('.chip').forEach((btn,i)=>btn.onclick=()=>{
+    tag=x.tags[i];$('tags').value=tag;filter()
+    if(narrow()) $('library').scrollIntoView()
+  })
+  $('wrap').onclick=()=>{
+    wrap=!wrap
+    el.querySelector('pre').classList.toggle('wrap',wrap)
+    $('wrap').setAttribute('aria-pressed',wrap)
+  }
+  $('copy').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(x.code)
+      toast('已复制代码。粘贴到终端前请先检查内容。')
+    }catch{
+      if(modal.open) return
+      dialog('手动复制','<p>浏览器限制了自动复制。请按 Ctrl+C 或使用系统的复制菜单。</p><textarea id="manual" readonly aria-label="待复制的代码"></textarea>')
+      $('manual').value=x.code
+      $('manual').select()
+    }
+  }
+  if(demo) $('add').onclick=()=>write(null,x)
+  else{
+    $('edit').onclick=()=>editor(x)
+    $('delete').onclick=()=>{
+      dialog('删除这条片段？','<p>「'+esc(x.title)+'」将从团队库移除。可以撤销。下次导出会包含删除标记，同事确认合并后也会移除这条片段。</p>',controls('确认删除','destructive'))
+      $('ok').onclick=()=>write(x,null)
+    }
+  }
+}
+
+$('new').onclick=()=>editor(null)
+function editor(previous){
+  const cancel=()=>{
+    if(!draft){closeModal();return}
+    $('discard').hidden=false
+    $('keep').focus()
+  }
+  dialog(previous?'编辑片段':'新增片段',
+    '<div class="editor"><label>标题<input id="title" maxlength="96" placeholder="例如：统计每月总数" autofocus></label>'+
+    '<div class="pair"><label>语言<input id="language" list="suggest" maxlength="32" placeholder="例如：Python"></label>'+
+    '<datalist id="suggest">'+['Python','JavaScript','Shell','SQL','JSON','HTML','CSS','纯文本',...new Set(live(entries).map(x=>x.language))].map(x=>'<option>'+esc(x)+'</option>').join('')+'</datalist>'+
+    '<label>作者<input id="author" maxlength="48" placeholder="姓名或昵称"></label></div>'+
+    '<label>标签（选填，用逗号分隔）<input id="tagInput" placeholder="数据处理，常用"></label>'+
+    '<label>代码、命令或配置<textarea id="code" spellcheck="false" placeholder="粘贴纯文本，这里不会执行代码"></textarea></label>'+
+    '<label>使用说明（选填）<textarea id="note" placeholder="适用场景、依赖和注意事项"></textarea></label></div>'+
+    '<div id="discard" hidden>放弃未完成的输入？<button id="keep">继续填写</button><button class="danger" id="leave">放弃输入</button></div>',
+    controls(previous?'完成编辑':'添加到团队库'),'wide',cancel)
+  for(const id of ['title','language','author','note','code','tagInput']){
+    $(id).value=previous?(id==='tagInput'?previous.tags.join('，'):previous[id]):''
+    $(id).oninput=()=>{draft=true;$('discard').hidden=true}
+  }
+  $('keep').onclick=()=>{$('discard').hidden=true;$('code').focus()}
+  $('leave').onclick=closeModal
+  $('ok').onclick=()=>{
+    const value=id=>$(id).value.trim()
+    const tags=[...new Set(value('tagInput').split(/[,，]/).map(t=>t.trim()).filter(Boolean))]
+    const data={title:value('title'),language:value('language'),author:value('author'),tags,
+      code:$('code').value,note:$('note').value}
+    if(previous && JSON.stringify(data)===JSON.stringify({title:previous.title,language:previous.language,
+      author:previous.author,tags:previous.tags,code:previous.code,note:previous.note})){
+      closeModal();return
+    }
+    write(previous,data)
+  }
+}
+
+function preview(x){
+  if(!x) return ''
+  const meta='<small>'+esc(timeOf(x))+' · '+esc(x.rev.slice(0,8))+'</small>'
+  if(x.deleted) return '<section><b>已删除</b>'+meta+'</section>'
+  return '<section><b>'+esc(x.title)+'</b>'+meta+'<p>'+esc([x.author,x.language,...x.tags].join(' · '))+'</p><pre tabindex="0">'+esc(x.code)+'</pre><p class="note">'+esc(x.note)+'</p></section>'
+}
+function importPlan(name,incoming){
+  const plan=review(entries,incoming)
+  const conflicts=plan.filter(p=>p.kind==='conflict')
+  const changes=plan.filter(p=>['new','delete','update'].includes(p.kind))
+  const choices={}
+  const labels={new:'新增',delete:'删除',update:'更新',conflict:'冲突',old:'旧版',same:'相同'}
+  const totals=Object.entries(labels).map(([k,v])=>v+' '+plan.filter(p=>p.kind===k).length).join(' · ')
+  const info='<p class="filename">'+esc(name)+'</p><p>'+totals+'</p>'
+  if(!changes.length&&!conflicts.length){
+    dialog('无需合并',info+'<p>文件为空，或内容已相同、已被更新的版本包含。团队库保持原样。</p>','<button id="cancel">关闭预览</button>')
+    return
+  }
+  const compare=(p,i)=>{
+    const {local,remote}=p
+    const actions=[['local','保留本机'],['remote','采用文件']]
+    if(!local.deleted||!remote.deleted) actions.push(['both','两份都保留'])
+    return '<fieldset><legend>冲突 '+(i+1)+' / '+conflicts.length+'</legend><div class="compare"><div>本机'+preview(local)+'</div><div>文件'+preview(remote)+'</div></div>'+
+      ((local.deleted||remote.deleted)&&!(local.deleted&&remote.deleted)?'<p>两份都保留会保留删除标记，并将未删除的内容另存为一条新片段。</p>':'')+
+      '<div class="choices">'+actions.map(([v,label])=>'<label><input type="radio" name="c'+i+'" value="'+v+'">'+label+'</label>').join('')+'</div></fieldset>'
+  }
+  const details=changes.map(p=>'<details><summary>'+labels[p.kind]+' · '+esc(p.remote.title||p.local?.title||'删除标记')+'</summary>'+
+    (p.local?'本机'+preview(p.local):'')+'文件'+preview(p.remote)+'</details>').join('')
+  dialog(conflicts.length?'选择要保留的版本':'导入团队库',info+
+    '<p>仅合并到当前页面。请核对内容和删除项，确认后可撤销。未列出的本机片段会保留。</p>'+
+    conflicts.map(compare).join('')+details,controls('确认合并'),conflicts.length?'compareDialog':'wide')
+  const update=()=>{$('ok').disabled=Object.keys(choices).length!==conflicts.length}
+  update()
+  modal.querySelectorAll('input').forEach(radio=>radio.onchange=()=>{
+    const {remote}=conflicts[Number(radio.name.slice(1))]
+    choices[remote.id]=radio.value
+    update()
+  })
+  $('ok').onclick=()=>{
+    try{
+      const merged=merge(entries,plan,choices)
+      commit(merged,{snapshot:entries,label:'合并'},(conflicts[0]||changes[0]).remote.id)
+      toast('已合并。请保存到本机或导出更新后的团队库。')
+    }catch(e){problem(e.message)}
+  }
+}
+$('import').onclick=()=>$('file').click()
+$('file').onchange=async()=>{
+  const file=$('file').files[0]
+  $('file').value=''
+  if(!file) return
+  dialog('读取文件','<p>正在检查团队库…</p>')
+  const loading=$('close')
+  try{
+    if(file.size>MAX_BYTES) throw new Error('文件超过 4 MiB。请选择更小的团队库。')
+    const bytes=await file.arrayBuffer()
+    if(loading.isConnected) importPlan(file.name,parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes)))
+  }catch(e){
+    if(loading.isConnected) report(e instanceof TypeError || e instanceof DOMException?'无法读取文件。请检查文件权限和 UTF-8 编码后再导入。':e.message)
+  }
+}
+
+$('export').onclick=()=>{
+  const s=serialize(entries)
+  dialog('导出团队库','<p>下载包含 '+live(entries).length+' 个片段、'+(entries.length-live(entries).length)+' 个删除标记的 JSON 文件。未加入团队库的示例不包含在内。</p>'+
+    '<p class="notice">文件为明文。分享前请检查代码、作者和说明中是否有密码、密钥、个人资料或内部地址。</p>'+
+    '<p>请另存新文件，保留旧版备份。把文件放入团队仓库或共享文件夹后，同事即可用「导入合并」读取。</p>',controls('下载 JSON 文件'))
+  $('ok').onclick=()=>{
+    const link=document.createElement('a')
+    const filename='SnippetShelf-'+new Date().toISOString().replace(/\D/g,'').slice(0,14)+'-'+uuid().slice(0,6)+'.snippets.json'
+    link.href=URL.createObjectURL(new Blob([s],{type:'application/json'}))
+    link.download=filename
+    document.body.append(link)
+    link.click()
+    markShared()
+    link.remove()
+    setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+    dialog('请确认下载结果','<p>在浏览器的下载记录或保存位置中查找</p><p class="filename">'+esc(filename)+'</p><p>如果取消了下载或没找到文件，请返回重试。页面无法自行确认下载完成。</p>',
+      '<button id="cancel">返回</button><button class="primary" id="ok">已找到文件</button>')
+    $('ok').onclick=()=>{exported=s;closeModal();status();toast('已确认导出团队库')}
+  }
+}
+
+function storeSnapshot(clear){
+  try{
+    if(localStorage.getItem(storageKey)!==saved){
+      problem('其他窗口已更改本机副本。请先导出当前库，再重新打开页面并导入合并。')
+      return
+    }
+    if(clear){
+      localStorage.removeItem(storageKey)
+      saved=null
+    }else{
+      const value=serialize(entries)
+      localStorage.setItem(storageKey,value)
+      markShared()
+      saved=value
+    }
+    closeModal()
+    status()
+    toast(clear?'已清除本机副本，当前页面仍保留片段':'已保存在这个浏览器中')
+  }catch{problem('浏览器禁止存储或可用空间不足。当前页面仍保留数据，请导出文件。')}
+}
+$('save').onclick=()=>{
+  dialog(saved===null?'保存到本机':'管理本机副本',
+    '<p>在当前浏览器中以明文保存团队库。只保存这一次，后续修改需再次保存。请勿在公用电脑使用。</p>'+
+    '<p>下次请用同一浏览器打开同一路径。移动网页、使用隐私窗口或清理浏览器数据后可能无法恢复，请另行导出备份。</p>'+
+    (saved===null?'':'<p>确认保存会替换上一次的本机副本。</p><button class="danger" id="clearLocal">清除本机副本</button>'),controls('确认保存'))
+  $('ok').onclick=()=>storeSnapshot(false)
+  if($('clearLocal')) $('clearLocal').onclick=()=>{
+    dialog('清除本机副本？','<p>只移除此浏览器中保存的副本，无法撤回。当前页面和下载过的文件不变。</p>',controls('确认清除','destructive'))
+    $('ok').onclick=()=>storeSnapshot(true)
+  }
+}
+
+$('guide').onclick=()=>dialog('使用指南',
+  '<h3>先试一个片段</h3><p>从内置示例选择片段，点击「复制代码」。按 / 搜索，多个关键词用空格分开。点击标签可筛选。所有内容仅作文本显示，粘贴到终端前请先检查。</p>'+
+  '<h3>建立团队库</h3><p>点击「新增片段」或把示例加入团队库，再编辑作者和使用说明。页面默认不自动保存。可选择「保存到本机」或「导出文件」。</p>'+
+  '<h3>和同事交换更新</h3><ol><li>一人先导出，核查密钥和隐私，再把 JSON 放进团队仓库或共享文件夹。由团队自行设置访问权限。</li>'+
+  '<li>其他人用「导入合并」读取同一份文件。请编辑原条目，独立新建同名片段会被当作不同条目。</li>'+
+  '<li>离线修改后先导入团队最新版。遇到冲突，逐条对照后保留本机、采用文件或保留两份。合并后导出新文件，保留旧版备份。</li></ol>'+
+  '<h3>点错了怎么办</h3><p>本页能撤销最近 20 步。撤销合并会退回导入前的页面。要找回已同步删除的片段，可在新的空白环境中打开旧备份，复制为新片段。旧版本直接合并不会覆盖新版本。</p>'+
+  '<p>本工具不联网，无法实时同步、验证作者或管理团队权限。仅导入可信文件。每个库上限 4 MiB、1000 条记录（含删除标记）。</p>',
+  '<button class="primary" id="cancel">知道了</button>','wide')
+
+try{
+  const raw=localStorage.getItem(storageKey)
+  if(raw!==null){
+    entries=parse(raw)
+    saved=raw
+    demo=false
+  }
+}catch{
+  blocked=true
+  toast('无法读取本机副本。请使用导入和导出文件。')
+}
+render()
+</script>
+</body></html>
