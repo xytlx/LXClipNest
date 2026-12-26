@@ -1,4 +1,14 @@
-# v0.1.2 · 2026-12-22
+# Release history
+
+## 0.2.0 · 2026-12-26
+
+- A new desktop layout for LXClipNest with clear actions, keyboard focus and support for both English and Simplified Chinese.
+- English on first launch, with a local preference where available.
+- Updated packaging, verification instructions and demonstration screenshots.
+
+## Earlier releases
+
+### v0.1.2 · 2026-12-22
 
 项目名由 XytlxClipNest 调整为 LXClipNest，保留历史许可与原始版权声明。更换网页前请先导出片段库。支持导入前两个版本的片段文件。
 

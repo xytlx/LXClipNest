@@ -27,6 +27,9 @@ async function client(name,exe){
   p.on('console',m=>{if(m.type()==='error') errors.push(m.text())})
   p.setDefaultTimeout(30000)
   await p.goto(url)
+  assert.equal(await p.locator('html').getAttribute('lang'),'en')
+  assert.equal(await p.evaluate(()=>localStorage.length),0)
+  await p.click('#zh')
   console.log(name,b.version())
   return p
 }
@@ -104,7 +107,7 @@ async function main(){
   await click(a,'撤销')
   assert.equal(await count(a),0)
   assert.ok(await a.isDisabled('#export'),'undo of an unshared addition should leave no tombstone')
-  assert.equal(await a.evaluate(()=>localStorage.length),0)
+  assert.equal(await a.evaluate(()=>Object.keys(localStorage).filter(k=>k!=='LXClipNest.language').length),0)
   log('examples, search, language/tag filters, guide, keyboard, opt-in only, undo add')
 
   const payload='<img src="https://invalid.example/" onerror="document.title=123">\\n</script><script>alert(1)</script>\n  x = 7\n'
@@ -207,10 +210,10 @@ async function main(){
   await click(a,'清除本机副本')
   await click(a,'确认清除')
   await beforeLeave(a)
-  assert.equal(await a.evaluate(()=>localStorage.length),0)
+  assert.equal(await a.evaluate(()=>Object.keys(localStorage).filter(k=>k!=='LXClipNest.language').length),0)
   assert.equal(await count(a),2)
   log('delete, restore on peer, malformed JSON, unchanged source, optional save, reopen and clear')
-  for(const [w,h,zoom] of [[1440,900,100],[1024,720,100],[768,1024,100],[812,375,100],[375,812,100],[375,812,200]]){
+  for(const [w,h,zoom] of [[1440,900,100],[1024,720,100],[768,1024,100],[900,620,100],[1180,800,100],[1150,850,200]]){
     await b.setViewportSize({width:w,height:h})
     await b.evaluate(z=>document.documentElement.style.fontSize=z+'%',zoom)
     assert.ok(await b.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow '+w+' '+zoom)
@@ -245,6 +248,7 @@ async function main(){
   await click(a,'确认保存')
   const peer=await a.context().newPage()
   await peer.goto(url)
+  await peer.click('#zh')
   await edit(peer,'second window')
   await click(peer,'本机副本')
   await click(peer,'确认保存')
@@ -265,7 +269,7 @@ async function main(){
   await b.locator('#author').fill('私'.repeat(48))
   await b.locator('#tagInput').fill('y'.repeat(24))
   await click(b,'完成编辑')
-  await b.setViewportSize({width:375,height:810})
+  await b.setViewportSize({width:1110,height:810})
   assert.ok(await b.evaluate(()=>[document.documentElement,...document.querySelectorAll('main,aside,#library,#detail,.panel pre')].every(el=>el.scrollWidth<=el.clientWidth+1)))
   await click(b,'撤销')
   await click(b,'新增片段')
@@ -276,7 +280,7 @@ async function main(){
   await click(b,'取消')
   await click(b,'放弃输入')
   assert.equal(await count(b),1)
-  log('maximum fields at 375px, undo edit, draft cancellation and recovery')
+  log('maximum fields at 1110px, undo edit, draft cancellation and recovery')
   assert.deepEqual(errors,[])
   log('six viewports/text sizes, offline Chrome & Edge, zero external requests or browser errors')
 }

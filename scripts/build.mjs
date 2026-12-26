@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 const read = path => readFileSync(path,'utf8').replaceAll('\r\n','\n')
 const version=JSON.parse(read('package.json')).version
-const script=["'use strict';", ...['core.mjs','examples.js','app.js'].map(file=>read('src/'+file).replace(/^export /gm,''))].join('\n')
+const script=["'use strict';", ...['locale.js','core.mjs','examples.js','app.js'].map(file=>read('src/'+file).replace(/^import .*;$/gm,'').replace(/^export /gm,''))].join('\n')
 if(/<\/script/i.test(script)) throw Error('Inline script terminator')
 const hash=createHash('sha256').update(script).digest('base64')
 const html=read('src/index.html')
