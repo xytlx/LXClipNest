@@ -1,8 +1,11 @@
 # LXClipNest · 团队代码片段库
 
+**0.2.1**  在离线网页按 **Alt + /**，输入按钮或输入框名称，按回车即可定位。不会自动执行操作。按 Esc 返回。 支持系统的减少动画设置。
+
+
 新版首次启动显示英文。选择「简体中文」即可切换，重新打开时会尝试沿用上次的选择。
 
-[English](README.md) · [下载 0.2.0](https://github.com/xytlx/LXClipNest/releases/tag/v0.2.0) · [验证记录](docs/verification.md)
+[English](README.md) · [下载 0.2.1](https://github.com/xytlx/LXClipNest/releases/tag/v0.2.1) · [验证记录](docs/verification.md)
 
 > [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/LXClipNest/releases/latest)　原项目名为 SnippetShelf，0.1.1 版名为 XytlxClipNest，自 0.1.2 起改用 LXClipNest。保留原有版权署名和历史版本以便追溯。更新前请先在旧版导出片段库，再用新版导入。
 
@@ -62,9 +65,9 @@ node scripts/build.mjs
 
 ```sh
 node scripts/browser.cjs
-node scripts/browser.cjs "../LXClipNest-0.2.0/LXClipNest.html"
+node scripts/browser.cjs "../LXClipNest-0.2.1/LXClipNest.html"
 ```
 
-测试使用临时离线配置。脚本把截图、虚构样例和临时文件放在 .qa 下。请勿提交个人片段库。发行时在干净提交上用 git archive --format=zip --output=../LXClipNest-0.2.0/LXClipNest-Source.zip HEAD 打包，另附同版本网页并生成 SHA-256 清单。先核验清单，再解压、复建并测试。
+测试使用临时离线配置。脚本把截图、虚构样例和临时文件放在 .qa 下。请勿提交个人片段库。发行时在干净提交上用 git archive --format=zip --output=../LXClipNest-0.2.1/LXClipNest-Source.zip HEAD 打包，另附同版本网页并生成 SHA-256 清单。先核验清单，再解压、复建并测试。
 
 [测试记录](docs/TESTING.md) · [版本记录](CHANGELOG.md) · [许可](LICENSE) · [第三方说明](THIRD_PARTY.md)
